@@ -1,0 +1,8 @@
+.DS_Store
+.deploy.env
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+*.log

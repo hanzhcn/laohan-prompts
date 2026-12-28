@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light dark" />
+  <title>老韩 AI 提示词速查</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">⌘</div>
+        <div>
+          <h1 class="brand-title">老韩 AI 提示词速查</h1>
+          <p class="brand-sub">土豆姐硬核工程 × 卡兹克实战库 × 本机 Skills 联动 · 点一下直接复制</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+          <span class="btn-label" id="themeText">自动</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="control-dock" aria-label="搜索与筛选">
+      <div class="search-row">
+        <label class="search-box" for="searchInput">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M9 15.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm8 1.5-3.6-3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="搜场景、提示词内容或 Skill（如 impeccable、laohan-leader、预演失败）..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="kbd-hint" id="searchKbd" title="按 / 快速聚焦搜索">/</kbd>
+          <button id="clearSearchBtn" class="clear-btn" type="button" hidden aria-label="清空搜索">清空</button>
+        </label>
+      </div>
+
+      <nav class="category-bar" id="categoryBar" aria-label="按场景分类"></nav>
+
+      <div class="skill-dock">
+        <div class="skill-dock-head">
+          <button
+            id="skillToggleBtn"
+            class="skill-toggle-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="skillBar"
+          >
+            <span id="skillToggleLabel">按本机 Skill 筛选</span>
+            <span class="skill-caret" aria-hidden="true">▾</span>
+          </button>
+          <button id="activeSkillBadge" class="active-skill-badge" type="button" hidden title="点击清除 Skill 筛选"></button>
+        </div>
+        <div class="skill-filter-row" id="skillBar" hidden aria-label="按本机 Skill 快捷筛选"></div>
+      </div>
+    </section>
+
+    <div class="status-strip">
+      <div id="resultSummary" class="result-summary">正在加载...</div>
+      <button id="resetFiltersBtn" class="link-btn" type="button" hidden>重置全部筛选</button>
+    </div>
+
+    <main id="promptGrid" class="prompt-grid" aria-live="polite"></main>
+
+    <section id="emptyState" class="empty-state" hidden>
+      <p class="empty-title">没有找到匹配的提示词</p>
+      <p class="empty-desc">换个关键词试试，或清空当前分类与 Skill 筛选。</p>
+      <button id="emptyResetBtn" class="primary-btn" type="button">显示全部提示词</button>
+    </section>
+
+    <footer class="footer">
+      <span>仅限个人日常写项目与决策速查 · 融合整理自 Lauren Tan (@poteto)、数字生命卡兹克 (aihot.news/prompts) 与老韩本地工作流</span>
+      <span class="footer-shortcut">快捷键：<kbd>/</kbd> 搜索 · <kbd>Esc</kbd> 清空</span>
+    </footer>
+  </div>
+
+  <!-- 轻量填空复制弹窗（仅当用户主动点击“填空复制”时才出现，不打断直接一键复制） -->
+  <dialog id="fillDialog" class="fill-dialog" aria-labelledby="fillDialogTitle">
+    <form method="dialog" class="fill-dialog-inner" id="fillForm">
+      <div class="fill-header">
+        <div>
+          <h2 id="fillDialogTitle" class="fill-title">填空后一键复制</h2>
+          <p id="fillDialogSub" class="fill-sub">填完后直接复制成品提示词，留空则保留原占位符。</p>
+        </div>
+        <button type="button" class="icon-btn compact" id="closeFillBtn" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div id="fillFields" class="fill-fields"></div>
+      <div class="fill-preview-wrap">
+        <div class="fill-preview-label">实时预览</div>
+        <pre id="fillPreview" class="fill-preview"></pre>
+      </div>
+      <div class="fill-footer">
+        <button type="button" class="ghost-btn" id="cancelFillBtn">取消</button>
+        <button type="submit" class="primary-btn" id="confirmFillCopyBtn">复制填好后的提示词</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data/prompts.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
