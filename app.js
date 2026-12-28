@@ -209,7 +209,7 @@
     const skills = collectSkills();
     if (!skills.length) return;
 
-    els.skillToggleLabel.textContent = `按本机 Skill 筛选 (${skills.length})`;
+    els.skillToggleLabel.textContent = `按联动 Skill / 工具筛选 (${skills.length})`;
     els.skillToggleBtn.setAttribute('aria-expanded', String(state.skillsOpen));
     els.skillBar.hidden = !state.skillsOpen;
 
@@ -218,6 +218,7 @@
       els.activeSkillBadge.textContent = `${state.skill} ✕`;
     } else {
       els.activeSkillBadge.hidden = true;
+      els.activeSkillBadge.textContent = '';
     }
 
     for (const [sk, count] of skills) {
@@ -228,6 +229,9 @@
       btn.textContent = `${sk} (${count})`;
       btn.addEventListener('click', () => {
         state.skill = state.skill === sk ? '' : sk;
+        if (state.skill && state.category !== 'all' && !PROMPTS.some((p) => matchesFilters(p))) {
+          state.category = 'all';
+        }
         if (window.matchMedia('(max-width: 820px)').matches) {
           state.skillsOpen = false;
         }
@@ -414,9 +418,10 @@
 
   function renderCards() {
     const catOrder = new Map(CATEGORIES.map((c, idx) => [c.id, idx]));
+    const indexOrder = new Map(PROMPTS.map((p, idx) => [p.id, idx]));
     const list = PROMPTS.filter((p) => matchesFilters(p)).sort((a, b) => {
-      // 在单个有序分类（开发高频/深度重构/前端体验）中严格按 1→2→3 顺序排列，不被星标打乱
-      const keepStepOrder = ['dev', 'refactor', 'frontend'].includes(state.category);
+      // 在单个有序工程分类（开发高频/前端体验/深度重构）中严格按 1→2→3 步骤顺序排列，不被星标打乱
+      const keepStepOrder = ['dev', 'frontend', 'refactor'].includes(state.category);
       if (keepStepOrder) {
         return (a.step ?? 99) - (b.step ?? 99);
       }
@@ -429,9 +434,7 @@
       if (typeof a.step === 'number' && typeof b.step === 'number') {
         return a.step - b.step;
       }
-      const pa = a.pinned ? 1 : 0;
-      const pb = b.pinned ? 1 : 0;
-      return pb - pa;
+      return (indexOrder.get(a.id) ?? 999) - (indexOrder.get(b.id) ?? 999);
     });
 
     els.promptGrid.textContent = '';
