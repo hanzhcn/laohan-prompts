@@ -1,6 +1,8 @@
 # ⌘ 老韩 AI 提示词速查（laohan-prompts）
 
 > **在线直接用**：[https://prompt.hanzhenhua.com](https://prompt.hanzhenhua.com) · 备用地址：[https://prompt.ohgugu.top](https://prompt.ohgugu.top)
+>
+> **老韩AI 公开矩阵**：[官网 laohan.ai](https://laohan.ai) · [laohan-skills 技能包](https://github.com/hanzhcn/laohan-skills) · [Skills 体检仪表盘](https://github.com/hanzhcn/laohan-skillsdoctor) · [数字人智能体](https://a.hanzhenhua.com) · 抖音「**老韩AI**」
 
 一个**零依赖、纯静态、打开秒用、跨宿主通用**的 AI 编程、重构、前端体验与深度思考提示词速查站。  
 精选 **38 条**经过真实工程与决策实战验证的高密度提示词，融合整理自 **Lauren Tan（`@poteto` / `pstack`）**、**Boris Cherny（Claude Code）**、**Simon Willison**、**Andrej Karpathy**、**Anthropic / Dex Horthy**、**Garry Tan（YC CEO / `gstack`）**、**Shreyas Doshi**、**数字生命卡兹克（`aihot.news/prompts`）** 与老韩日常 AI 工程工作流。
@@ -72,4 +74,15 @@ python3 -m http.server 8765
 
 ---
 
-欢迎 Star、Fork 或按你自己的工作流改写 `data/prompts.js`！
+## 🌐 更多老韩AI 公开项目 & 开源工具
+
+| 项目 | 入口 | 一句话介绍 |
+|---|---|---|
+| 🛠️ **laohan-skills 技能包** | [github.com/hanzhcn/laohan-skills](https://github.com/hanzhcn/laohan-skills) | 我自己高频在用的 9 个独立 Agent Skills：30+ 平台视频/正文下载与离线转录、三路技术核验、`/goal` 任务书与短视频创作工具链，与本站提示词天然联动 |
+| 🩺 **laohan-skillsdoctor** | [github.com/hanzhcn/laohan-skillsdoctor](https://github.com/hanzhcn/laohan-skillsdoctor) | 本地只读 AI Agent Skills 体检与运行证据仪表盘：自动分类来源、揪出失效断链/插件副本/Git 漂移，并核验宿主真实可见与调用记录 |
+| 🌐 **老韩AI 官网** | [laohan.ai](https://laohan.ai) | 「一个 BOT 获客，一个 BOT 成交」—— 数字人公域获客 + 微信私域 7×24 接待跟单落地方案与行业案例 |
+| 🤖 **数字人口播智能体** | [a.hanzhenhua.com](https://a.hanzhenhua.com) | 「少一点重复拍摄，多一点爆款复刻」（中科数驱 × 老韩AI）—— 在线数字人口播视频制作平台 |
+
+---
+
+欢迎 Star、Fork 或按你自己的工作流改写 `data/prompts.js`！更多实战分享欢迎访问 [GitHub 主页](https://github.com/hanzhcn) 或抖音搜索「**老韩AI**」。
