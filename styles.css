@@ -825,11 +825,45 @@ html, body {
   padding-top: 16px;
   border-top: 1px solid var(--border);
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.footer-links-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.footer-meta {
+  display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12.5px;
-  color: var(--text-muted);
 }
 
 .footer kbd {
